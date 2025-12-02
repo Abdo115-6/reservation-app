@@ -1,17 +1,37 @@
 package com.example.reservation;
 
 public class Persone {
-    private String nom,prenom,gmail,role,password;
+    private String nom,prenom,gmail,role,password,id;
     private  int tel;
 
 
-    public Persone(String nom, String prenom, String gmail, String role, String password, int tel) {
+    public Persone(String nom, String prenom, String gmail, String role, String password, int tel,String id) {
         this.nom = nom;
         this.prenom = prenom;
         this.gmail = gmail;
         this.role = role;
         this.password = password;
         this.tel = tel;
+        this.id=id;    }
+
+    public Persone(int id, String username, String password) {
+    }
+
+    public Persone(int id, int tel, String nom, String prenom, String gmail, String password, String password1) {
+        this.nom = nom;
+        this.prenom = prenom;
+        this.gmail = gmail;
+        this.password = password;
+        this.tel = tel;
+
+    }
+
+    public String getInt() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getNom() {

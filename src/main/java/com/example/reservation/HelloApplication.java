@@ -1,5 +1,6 @@
 package com.example.reservation;
 
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -10,43 +11,46 @@ import java.io.IOException;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Login.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
+        stage.setTitle("Login Page");
         stage.setScene(scene);
         stage.show();
     }
 
     public static void main(String[] args) {
-//        launch();
-        // 👤 Create some people
-        Client client = new Client("Ali", "Bennani", "ali@gmail.com", "Client", "pass123", 600123456, "AB123456");
-        Proprietaire proprietaire = new Proprietaire("Sara", "El Fassi", "sara@gmail.com", "Propriétaire", "sara2025", 601987654, 123456789, "Villa Casablanca");
-        Admin admin = new Admin("Omar", "Tahiri", "omar@admin.com", "Admin", "rootadmin", 600112233);
+        launch();
+//        DatabaseConnection.connect();
+        DatabaseSetup.initialize();
 
-        // 💬 Display info
-        System.out.println(client);
-        System.out.println(proprietaire);
-        System.out.println(admin);
-        Persone p1 = new Proprietaire("Sara", "El Fassi", "sara@gmail.com", "Propriétaire", "sara2025", 601987654, 123456789, "Villa Casablanca");
-        System.out.println(p1);
-
-
-        Persone p2 = p1;
-
-
-        if (p2 instanceof Proprietaire) {
-            Proprietaire prop = (Proprietaire) p2;
-            System.out.println("RIB of Proprietaire: " + prop.getRIB());
-            System.out.println("Possession: " + prop.getPossesion());
-        }
-
-        // Wrong downcasting example (safe check with instanceof)
-        if (p2 instanceof Client) {
-            Client c = (Client) p2; // won't execute because p2 is not a Client
-        } else {
-            System.out.println("p2 is NOT a Client, cannot cast!");
-        }
+//        // 👤 Create some people
+//        Client client = new Client("Ali", "Bennani", "ali@gmail.com", "Client", "pass123", 600123456, "AB123456");
+//        Proprietaire proprietaire = new Proprietaire("Sara", "El Fassi", "sara@gmail.com", "Propriétaire", "sara2025", 601987654, 123456789, "Villa Casablanca");
+//        Admin admin = new Admin("Omar", "Tahiri", "omar@admin.com", "Admin", "rootadmin", 600112233);
+//
+//        // 💬 Display info
+//        System.out.println(client);
+//        System.out.println(proprietaire);
+//        System.out.println(admin);
+//        Persone p1 = new Proprietaire("Sara", "El Fassi", "sara@gmail.com", "Propriétaire", "sara2025", 601987654, 123456789, "Villa Casablanca");
+//        System.out.println(p1);
+//
+//
+//        Persone p2 = p1;
+//
+//
+//        if (p2 instanceof Proprietaire) {
+//            Proprietaire prop = (Proprietaire) p2;
+//            System.out.println("RIB of Proprietaire: " + prop.getRIB());
+//            System.out.println("Possession: " + prop.getPossesion());
+//        }
+//
+//        // Wrong downcasting example (safe check with instanceof)
+//        if (p2 instanceof Client) {
+//            Client c = (Client) p2; // won't execute because p2 is not a Client
+//        } else {
+//            System.out.println("p2 is NOT a Client, cannot cast!");
+//        }
     }
 
     }
