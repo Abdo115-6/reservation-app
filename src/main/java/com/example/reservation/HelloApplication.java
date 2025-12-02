@@ -19,9 +19,32 @@ public class HelloApplication extends Application {
     }
 
     public static void main(String[] args) {
+
+        DataStore.loadRooms();
+
+        DataStore.saveRooms();
         launch();
 //        DatabaseConnection.connect();
         DatabaseSetup.initialize();
+        Persone p = new Client("Ahmed", "Ali", "0666-777777"); // Upcasting
+
+        if (p instanceof Client) {
+            Client c = (Client) p; // Downcasting
+            System.out.println("Telephone: " + c.getTelephone());
+        }
+        Paiement taxe = m -> m * 1.20; // Lambda
+        double total = taxe.calculer(100);
+        System.out.println("Montant final = " + total);
+
+        new ReservationThread().start();
+        Room firstFree = DataStore.rooms
+                .stream()
+                .filter(r -> !r.isBooked())
+                .findFirst()
+                .orElse(null);
+
+        System.out.println("First free room: " + firstFree.getName());
+
 
 //        // 👤 Create some people
 //        Client client = new Client("Ali", "Bennani", "ali@gmail.com", "Client", "pass123", 600123456, "AB123456");

@@ -1,0 +1,3 @@
+Chambre 1;false
+Chambre 2;true
+Suite VIP;false
